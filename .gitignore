@@ -1,0 +1,17 @@
+.env
+.venv/
+storage/
+__pycache__/
+.*_cache/
+node_modules/
+dist/
+test-results/
+*.db
+*.mp4
+*.wav
+machine-learning/data/
+machine-learning/runs/
+*.safetensors
+*.bin
+
+.venv-*/

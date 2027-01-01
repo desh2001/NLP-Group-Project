@@ -1,0 +1,14 @@
+movie_id,scene_id,english_text,sinhala_translation,source,license,reviewed
+a,1,Where is my bag?,මගේ බෑගය කොහෙද?,original,synthetic-demo,synthetic
+a,1,It is on the chair.,ඒක පුටුව උඩ තියෙනවා.,original,synthetic-demo,synthetic
+b,1,Is it raining?,වැස්ස වහිනවද?,original,synthetic-demo,synthetic
+b,1,Take an umbrella.,කුඩයක් අරන් යන්න.,original,synthetic-demo,synthetic
+c,1,The train is here.,දුම්රිය ඇවිත්.,original,synthetic-demo,synthetic
+c,1,Let us go home.,අපි ගෙදර යමු.,original,synthetic-demo,synthetic
+d,1,Open the door.,දොර අරින්න.,original,synthetic-demo,synthetic
+e,1,Good morning.,සුබ උදෑසනක්.,original,synthetic-demo,synthetic
+f,1,Wait for me.,මම එනකම් ඉන්න.,original,synthetic-demo,synthetic
+g,1,Look at the sky.,අහස දිහා බලන්න.,original,synthetic-demo,synthetic
+h,1,Thank you.,ස්තූතියි.,original,synthetic-demo,synthetic
+i,1,Are you ready?,ඔයා ලෑස්තිද?,original,synthetic-demo,synthetic
+j,1,See you tomorrow.,හෙට හමුවෙමු.,original,synthetic-demo,synthetic

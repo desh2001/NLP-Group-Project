@@ -1,0 +1,52 @@
+x-service: &service
+  build: ./backend
+  environment:
+    DATABASE_URL: postgresql+psycopg://studio:${POSTGRES_PASSWORD:-localstudio}@db/studio
+    REDIS_URL: redis://redis:6379/0
+    JWT_SECRET: ${JWT_SECRET:-}
+    MAX_MB: ${MAX_MB:-2048}
+  volumes: ["media:/storage","weights:/models"]
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: studio
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-localstudio}
+      POSTGRES_DB: studio
+    volumes: ["database:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD","pg_isready","-U","studio"]
+      interval: 5s
+      retries: 12
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 5s
+  api:
+    <<: *service
+    ports: ["127.0.0.1:8000:8000"]
+    command: ["sh","-c","alembic upgrade head && uvicorn app.main:app --host 0.0.0.0"]
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request;urllib.request.urlopen('http://localhost:8000/api/v1/ready')"]
+      interval: 10s
+      retries: 12
+  worker:
+    <<: *service
+    command: ["celery","-A","app.tasks:queue","worker","--pool=solo","--concurrency=1","-l","INFO"]
+    depends_on:
+      api: {condition: service_healthy}
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:5173:5173"]
+    environment:
+      API_HOST: http://api:8000
+    depends_on:
+      api: {condition: service_healthy}
+volumes:
+  database:
+  media:
+  weights:

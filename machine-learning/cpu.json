@@ -1,0 +1,1 @@
+{"device":"cpu","epochs":1,"batch":1,"accumulate":2,"lr":0.00002}

@@ -1,0 +1,4 @@
+# Study design
+Test whether context helps natural Sinhala wording on held-out films. Compare pretrained A against B to estimate adaptation effects. Compare B and C with matched training budgets to isolate the role of context. Freeze preprocessing, hyperparameters and splits before evaluation. Repeat across seeds for a full study. Measure uncertainty by resampling films rather than individual lines.
+
+Randomize anonymous outputs for bilingual reviewers. Score meaning, grammar, naturalness, contextual fit, readability and synchronization separately from 1 (unusable) to 5 (fully acceptable). Record disagreements, adjudicate a subset, and inspect idioms, omissions, register and names. Use references independent of the editor. Report licensing, genre coverage and limitations. The synthetic CSV is only a software check. No human ratings or improvement claims are supplied.

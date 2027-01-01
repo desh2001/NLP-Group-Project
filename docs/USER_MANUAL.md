@@ -1,0 +1,6 @@
+# Studio guide
+Register using an email address and at least ten password characters. Choose New Project, give it a name and select a permitted file. Inspect the audio track language and codec. Select a model whose weights are installed. CPU is the default. Click Generate Subtitles for local translation. For manual work choose Edit manually on an SRT or VTT, or Transcribe English only on media. A new run starts from the upload and creates a new revision.
+
+Watch the stage and progress. Cancel between inference operations, or retry after fixing a failed dependency. Select a cue number to seek. The waveform is computed from extracted audio. Use the two text fields and millisecond timings. Merge combines with the next cue. Split uses a word midpoint. Delay shifts the entire timeline. Playback speed and volume use browser controls. If the browser cannot decode the media, convert a preview before uploading.
+
+Ctrl+S saves. Autosave runs after a pause. Wait for Saved before navigating. Choose a language and format, then Export. Fill all Sinhala fields before a Sinhala subtitle export. JSON preserves additional inference metadata. Exported files may contain private dialogue. Delete project removes stored revisions and original upload.

@@ -1,0 +1,6 @@
+services:
+  worker:
+    build:
+      context: ./backend
+      args: {GPU: "1"}
+    gpus: all
